@@ -1,0 +1,1116 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp - Conversa Privada</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #111b21;
+  background: linear-gradient(135deg, #00bfa5, #008f72);
+  height: 100dvh;
+  padding: 18px;
+  overflow: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  margin: auto;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+
+.sidebar {
+  width: 310px;
+  min-width: 270px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-right: 1px solid #e9edef;
+}
+
+.sidebar-header {
+  min-height: 76px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #f7f9fa;
+  border-bottom: 1px solid #e9edef;
+}
+
+.perfil-proprio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar-mini {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9edef;
+  border: 2px solid #00a884;
+  flex-shrink: 0;
+}
+
+.sidebar-header h3 {
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.badge-whats {
+  background: #e3f8ef;
+  color: #008f72;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.titulo-secao {
+  padding: 19px 17px 10px;
+  color: #8696a0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.canais-lista {
+  list-style: none;
+  padding: 0 10px;
+}
+
+.canais-lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.canais-lista li:hover {
+  background: #f1f7f5;
+}
+
+.icone-grupo {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #00a884;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.subtexto-contato {
+  display: block;
+  color: #8696a0;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.secao-participantes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-top: 1px solid #edf0f1;
+  margin-top: 10px;
+}
+
+#lista-participantes {
+  list-style: none;
+  padding: 5px 10px 15px;
+}
+
+.item-participante {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 10px;
+  border-bottom: 1px solid #f3f5f5;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.item-participante:hover {
+  background: #f5f8f7;
+}
+
+.item-participante.selecionado {
+  background: #e9f8f3;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.avatar-wrapper img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9edef;
+}
+
+.bolinha-verde {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  right: 0;
+  bottom: 0;
+  background: #25d366;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.info-contato {
+  flex: 1;
+  min-width: 0;
+}
+
+.nome-participante {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-nova-msg {
+  background: #00a884;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.chat-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #efeae2;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d1c7b7' fill-opacity='.28'%3E%3Cpath d='M50 50h20v20H50zM150 40h15v15h-15zM250 60h10v10h-10zM350 30h25v25H350zM80 150h18v18H80zM180 130h22v22h-22zM280 140h15v15h-15zM380 120h20v20h-20zM60 250h15v15H60zM160 230h25v25H160zM260 240h18v18h-18zM360 220h22v22h-22zM90 350h20v20H90zM190 330h15v15h-15zM290 340h25v25h-25zM390 320h18v18h-18z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.chat-header {
+  min-height: 76px;
+  padding: 10px 20px;
+  background: #f7f9fa;
+  border-bottom: 1px solid #e9edef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titulo-header-box {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.btn-voltar {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #eaf0ef;
+  color: #54656f;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.avatar-destinatario {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00a884;
+  background: #e9edef;
+}
+
+.titulo-header-box h3 {
+  font-size: 14px;
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitulo-header {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #008f72;
+}
+
+#btn-sair {
+  background: #fff0f2;
+  color: #e53950;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#mensagens {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  padding: 25px 7%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#mensagens li.linha-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 75%;
+  min-width: 0;
+  animation: popIn .18s ease-out;
+}
+
+#mensagens li.minha-linha {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+#mensagens li.outra-linha {
+  align-self: flex-start;
+}
+
+.avatar-chat {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e9edef;
+}
+
+.balao {
+  min-width: 110px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 9px 12px 6px;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12);
+  overflow-wrap: anywhere;
+}
+
+.balao.outra-mensagem {
+  background: white;
+  border-top-left-radius: 2px;
+}
+
+.balao.minha-mensagem {
+  background: #d9fdd3;
+  border-top-right-radius: 2px;
+}
+
+.msg-nome {
+  font-size: 11px;
+  font-weight: 700;
+  color: #008f72;
+  margin-bottom: 4px;
+}
+
+.msg-texto {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg-imagem {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 7px;
+  margin-top: 4px;
+  object-fit: contain;
+}
+
+.msg-hora {
+  font-size: 10px;
+  color: #667781;
+  align-self: flex-end;
+  margin-top: 5px;
+}
+
+.aviso-vazio {
+  align-self: center;
+  margin: auto;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.85);
+  color: #667781;
+  font-size: 12px;
+  text-align: center;
+}
+
+#form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #f7f9fa;
+  border-top: 1px solid #e9edef;
+  flex-shrink: 0;
+}
+
+.btn-anexo {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667781;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#input {
+  flex: 1;
+  min-width: 0;
+  height: 45px;
+  padding: 0 16px;
+  border: 1px solid #e0e6e8;
+  border-radius: 9px;
+  background: white;
+  outline: none;
+  font-size: 14px;
+}
+
+#input:focus {
+  border-color: #00a884;
+}
+
+#form button {
+  height: 44px;
+  padding: 0 23px;
+  border: none;
+  border-radius: 9px;
+  background: #00a884;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#form button:hover {
+  background: #008f72;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 0;
+  }
+
+  .app-container {
+    border-radius: 0;
+  }
+
+  .sidebar {
+    width: 85px;
+    min-width: 85px;
+  }
+
+  .sidebar-header {
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 3px;
+    gap: 6px;
+  }
+
+  .perfil-proprio {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .avatar-mini {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar-header h3 {
+    max-width: 80px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .badge-whats {
+    font-size: 8px;
+    padding: 3px 7px;
+  }
+
+  .titulo-secao {
+    padding: 12px 3px 8px;
+    font-size: 8px;
+    text-align: center;
+  }
+
+  .canais-lista {
+    padding: 0 4px;
+  }
+
+  .canais-lista li {
+    flex-direction: column;
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .icone-grupo {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  #lista-participantes {
+    padding: 3px;
+  }
+
+  .item-participante {
+    flex-direction: column;
+    padding: 8px 2px;
+    gap: 5px;
+  }
+
+  .avatar-wrapper,
+  .avatar-wrapper img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nome-participante {
+    font-size: 9px;
+    text-align: center;
+  }
+
+  .info-contato {
+    width: 100%;
+    text-align: center;
+  }
+
+  .chat-header {
+    min-height: 66px;
+    padding: 8px;
+  }
+
+  .btn-voltar {
+    width: 29px;
+    height: 29px;
+    font-size: 16px;
+  }
+
+  .avatar-destinatario {
+    width: 34px;
+    height: 34px;
+  }
+
+  .titulo-header-box {
+    gap: 6px;
+  }
+
+  .titulo-header-box h3 {
+    font-size: 11px;
+    max-width: 100px;
+  }
+
+  #btn-sair {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  #mensagens {
+    padding: 15px 9px;
+    gap: 9px;
+  }
+
+  #mensagens li.linha-msg {
+    max-width: 94%;
+    gap: 5px;
+  }
+
+  .avatar-chat {
+    width: 24px;
+    height: 24px;
+  }
+
+  .balao {
+    min-width: 80px;
+    padding: 8px 9px 5px;
+  }
+
+  .msg-texto {
+    font-size: 12px;
+  }
+
+  #form {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .btn-anexo {
+    width: 32px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  #input {
+    height: 40px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  #form button {
+    height: 40px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-header">
+      <div class="perfil-proprio">
+        <img id="meu-avatar-topo" class="avatar-mini" alt="Perfil">
+        <h3 id="usuario-logado">WhatsApp</h3>
+      </div>
+      <span class="badge-whats">Privado</span>
+    </div>
+
+    <h4 class="titulo-secao">Navegação</h4>
+
+    <ul class="canais-lista">
+      <li onclick="window.location.href='chat.html'">
+        <div class="icone-grupo">👥</div>
+        <div>
+          <div>Grupo Geral</div>
+          <div class="subtexto-contato">Voltar para todos</div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="secao-participantes">
+      <h4 class="titulo-secao" id="contador-online">Contatos online (0)</h4>
+      <ul id="lista-participantes"></ul>
+    </div>
+
+  </aside>
+
+  <main class="chat-area">
+
+    <header class="chat-header">
+      <div class="titulo-header-box">
+
+        <button class="btn-voltar" onclick="window.location.href='chat.html'">←</button>
+
+        <img id="avatar-destinatario" class="avatar-destinatario" alt="Contato">
+
+        <div>
+          <h3 id="nome-destinatario">Contato</h3>
+          <span class="subtitulo-header">Conversa privada</span>
+        </div>
+      </div>
+
+      <button id="btn-sair">Sair</button>
+    </header>
+
+    <ul id="mensagens">
+      <li class="aviso-vazio" id="aviso-vazio">
+        Suas mensagens privadas aparecerão aqui.
+      </li>
+    </ul>
+
+    <form id="form">
+      <label for="input-imagem" class="btn-anexo" title="Enviar imagem">📎</label>
+      <input type="file" id="input-imagem" accept="image/*" hidden>
+      <input id="input" type="text" autocomplete="off" placeholder="Mensagem privada...">
+      <button type="submit">Enviar</button>
+    </form>
+
+  </main>
+</div>
+
+<!-- Socket.IO carregado dentro do próprio HTML -->
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+(() => {
+  const meuId = String(sessionStorage.getItem("userIdTeams") || "");
+  const meuNome = sessionStorage.getItem("usuarioTeams") || "";
+  const meuAvatar = sessionStorage.getItem("avatarTeams") || "";
+
+  const avatarPadrao =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238696a0'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E";
+
+  if (!meuId || !meuNome) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  if (typeof io !== "function") {
+    alert("Socket.IO não foi carregado. Verifique se o servidor está iniciado.");
+    console.error("io não está definido. Confira /socket.io/socket.io.js");
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const paraId = String(params.get("paraId") || "");
+  const paraNome = params.get("paraNome") || "Contato";
+  const paraAvatar = params.get("paraAvatar") || avatarPadrao;
+
+  if (!paraId || paraId === meuId) {
+    window.location.href = "chat.html";
+    return;
+  }
+
+  const mensagens = document.getElementById("mensagens");
+  const input = document.getElementById("input");
+  const form = document.getElementById("form");
+  const inputImagem = document.getElementById("input-imagem");
+  const listaParticipantes = document.getElementById("lista-participantes");
+
+  const salaPrivadaId = [meuId, paraId].sort().join("_");
+  const CHAVE_HIST_PRIVADO = `whats_privado_${salaPrivadaId}`;
+
+  let historico = [];
+
+  try {
+    historico = JSON.parse(sessionStorage.getItem(CHAVE_HIST_PRIVADO) || "[]");
+    if (!Array.isArray(historico)) historico = [];
+  } catch {
+    historico = [];
+  }
+
+  document.getElementById("usuario-logado").textContent = meuNome;
+  document.getElementById("meu-avatar-topo").src = meuAvatar || avatarPadrao;
+  document.getElementById("nome-destinatario").textContent = paraNome;
+  document.getElementById("avatar-destinatario").src = paraAvatar;
+
+  document.title = `WhatsApp - ${paraNome}`;
+
+  document.getElementById("btn-sair").addEventListener("click", () => {
+    sessionStorage.removeItem("userIdTeams");
+    sessionStorage.removeItem("usuarioTeams");
+    sessionStorage.removeItem("avatarTeams");
+    window.location.href = "index.html";
+  });
+
+  const socket = io();
+  const mensagensRenderizadas = new Set();
+  const notificacoesPendentes = {};
+
+  function criarId() {
+    return crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  }
+
+  function salvarHistorico(data) {
+    const chave = data.idMensagem ||
+      `${data.deId}_${data.paraId}_${data.hora}_${data.texto || ""}`;
+
+    const existe = historico.some(msg => {
+      const outraChave = msg.idMensagem ||
+        `${msg.deId}_${msg.paraId}_${msg.hora}_${msg.texto || ""}`;
+      return outraChave === chave;
+    });
+
+    if (existe) return;
+
+    historico.push(data);
+    historico = historico.slice(-100);
+
+    sessionStorage.setItem(CHAVE_HIST_PRIVADO, JSON.stringify(historico));
+  }
+
+  function pertenceAConversa(data) {
+    if (!data || data.deId == null || data.paraId == null) return false;
+
+    return (
+      (String(data.deId) === meuId && String(data.paraId) === paraId) ||
+      (String(data.deId) === paraId && String(data.paraId) === meuId)
+    );
+  }
+
+  function adicionarBalao(data, salvar = true) {
+    if (!data) return;
+
+    const chave = data.idMensagem;
+
+    if (chave && mensagensRenderizadas.has(chave)) return;
+    if (chave) mensagensRenderizadas.add(chave);
+
+    const minha = String(data.deId) === meuId;
+
+    const linha = document.createElement("li");
+    linha.className = minha
+      ? "linha-msg minha-linha"
+      : "linha-msg outra-linha";
+
+    const avatar = document.createElement("img");
+    avatar.className = "avatar-chat";
+    avatar.alt = "Foto do usuário";
+    avatar.src = data.avatar || (minha ? meuAvatar : paraAvatar) || avatarPadrao;
+
+    const balao = document.createElement("div");
+    balao.className = minha
+      ? "balao minha-mensagem"
+      : "balao outra-mensagem";
+
+    const nome = document.createElement("div");
+    nome.className = "msg-nome";
+    nome.textContent = minha ? "Você" : (data.nome || paraNome);
+    balao.appendChild(nome);
+
+    if (data.imagem) {
+      const imagem = document.createElement("img");
+      imagem.className = "msg-imagem";
+      imagem.src = data.imagem;
+      imagem.alt = "Imagem enviada";
+      balao.appendChild(imagem);
+    }
+
+    if (data.texto) {
+      const texto = document.createElement("div");
+      texto.className = "msg-texto";
+      texto.textContent = data.texto;
+      balao.appendChild(texto);
+    }
+
+    const hora = document.createElement("span");
+    hora.className = "msg-hora";
+    hora.textContent = data.hora || "";
+    balao.appendChild(hora);
+
+    linha.appendChild(avatar);
+    linha.appendChild(balao);
+
+    const aviso = document.getElementById("aviso-vazio");
+    if (aviso) aviso.remove();
+
+    mensagens.appendChild(linha);
+    mensagens.scrollTop = mensagens.scrollHeight;
+
+    if (salvar) salvarHistorico(data);
+  }
+
+  function renderizarHistorico() {
+    mensagens.innerHTML = "";
+    mensagensRenderizadas.clear();
+
+    if (!historico.length) {
+      const aviso = document.createElement("li");
+      aviso.className = "aviso-vazio";
+      aviso.textContent = "Envie uma mensagem para começar a conversa.";
+      mensagens.appendChild(aviso);
+      return;
+    }
+
+    historico.forEach(msg => adicionarBalao(msg, false));
+  }
+
+  function horarioAtual() {
+    return new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function enviarMensagem(texto, imagem = null) {
+    if (!socket.connected) {
+      alert("Você não está conectado ao servidor.");
+      return false;
+    }
+
+    if (!texto && !imagem) return false;
+
+    const data = {
+      idMensagem: criarId(),
+      deId: meuId,
+      paraId: paraId,
+      nome: meuNome,
+      avatar: meuAvatar,
+      texto: texto || "",
+      imagem: imagem,
+      hora: horarioAtual()
+    };
+
+    // Exibe a mensagem imediatamente no aparelho de quem enviou.
+    adicionarBalao(data, true);
+
+    // O servidor deve encaminhar este evento ao destinatário.
+    socket.emit("mensagem privada", data);
+
+    return true;
+  }
+
+  renderizarHistorico();
+
+  // CONEXÃO COM O SERVIDOR
+
+  socket.on("connect", () => {
+    console.log("Conectado ao Socket.IO:", socket.id);
+
+    socket.emit("entrar", {
+      userId: meuId,
+      nome: meuNome,
+      avatar: meuAvatar,
+      modo: "privado",
+      paraId: paraId
+    });
+
+    socket.emit("abrir privado", {
+      deId: meuId,
+      paraId: paraId
+    });
+  });
+
+  socket.on("disconnect", () => {
+    console.log("Desconectado do servidor.");
+  });
+
+  socket.on("connect_error", erro => {
+    console.error("Erro de conexão:", erro.message);
+  });
+
+  // LISTA DE USUÁRIOS ONLINE
+
+  socket.on("lista usuarios", usuarios => {
+    if (!Array.isArray(usuarios)) return;
+
+    const colegas = usuarios.filter(
+      user => String(user.userId) !== meuId
+    );
+
+    document.getElementById("contador-online").textContent =
+      `Contatos online (${colegas.length})`;
+
+    listaParticipantes.innerHTML = "";
+
+    colegas.forEach(user => {
+      const id = String(user.userId);
+
+      const li = document.createElement("li");
+      li.className = id === paraId
+        ? "item-participante selecionado"
+        : "item-participante";
+
+      li.id = `contato-${id}`;
+
+      li.addEventListener("click", () => {
+        const url =
+          `privado.html?paraId=${encodeURIComponent(id)}` +
+          `&paraNome=${encodeURIComponent(user.nome || "Contato")}` +
+          `&paraAvatar=${encodeURIComponent(user.avatar || "")}`;
+
+        window.location.href = url;
+      });
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "avatar-wrapper";
+
+      const avatar = document.createElement("img");
+      avatar.src = user.avatar || avatarPadrao;
+      avatar.alt = "Foto do contato";
+
+      const bolinha = document.createElement("span");
+      bolinha.className = "bolinha-verde";
+
+      wrapper.appendChild(avatar);
+      wrapper.appendChild(bolinha);
+
+      const info = document.createElement("div");
+      info.className = "info-contato";
+
+      const nome = document.createElement("span");
+      nome.className = "nome-participante";
+      nome.textContent = user.nome || "Contato";
+
+      const status = document.createElement("span");
+      status.className = "subtexto-contato";
+      status.textContent = id === paraId ? "Conversando agora" : "Online";
+
+      info.appendChild(nome);
+      info.appendChild(status);
+
+      li.appendChild(wrapper);
+      li.appendChild(info);
+
+      if (notificacoesPendentes[id] && id !== paraId) {
+        const selo = document.createElement("span");
+        selo.className = "badge-nova-msg";
+        selo.textContent = "Nova";
+        li.appendChild(selo);
+      }
+
+      listaParticipantes.appendChild(li);
+    });
+  });
+
+  // HISTÓRICO PRIVADO
+
+  socket.on("historico privado", msgs => {
+    if (!Array.isArray(msgs)) return;
+
+    const filtradas = msgs.filter(pertenceAConversa);
+
+    if (filtradas.length) {
+      const mapa = new Map();
+
+      [...historico, ...filtradas].forEach(msg => {
+        const chave = msg.idMensagem ||
+          `${msg.deId}_${msg.paraId}_${msg.hora}_${msg.texto || ""}`;
+
+        mapa.set(chave, msg);
+      });
+
+      historico = Array.from(mapa.values()).slice(-100);
+
+      sessionStorage.setItem(CHAVE_HIST_PRIVADO, JSON.stringify(historico));
+
+      renderizarHistorico();
+    }
+  });
+
+  // RECEBER MENSAGENS
+
+  socket.on("mensagem privada", data => {
+    if (!pertenceAConversa(data)) return;
+
+    adicionarBalao(data, true);
+
+    if (String(data.paraId) === meuId) {
+      notificacoesPendentes[String(data.deId)] = true;
+    }
+  });
+
+  // ENVIAR TEXTO
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const texto = input.value.trim();
+
+    if (!texto) return;
+
+    if (enviarMensagem(texto)) {
+      input.value = "";
+      input.focus();
+    }
+  });
+
+  // ENVIAR IMAGEM
+
+  inputImagem.addEventListener("change", function() {
+    const arquivo = this.files[0];
+
+    if (!arquivo) return;
+
+    if (!arquivo.type.startsWith("image/")) {
+      alert("Selecione uma imagem válida.");
+      this.value = "";
+      return;
+    }
+
+    if (arquivo.size > 5 * 1024 * 1024) {
+      alert("A imagem deve ter no máximo 5 MB.");
+      this.value = "";
+      return;
+    }
+
+    if (!socket.connected) {
+      alert("Você não está conectado ao servidor.");
+      this.value = "";
+      return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = evento => {
+      enviarMensagem("", evento.target.result);
+    };
+
+    leitor.onerror = () => {
+      alert("Não foi possível carregar a imagem.");
+    };
+
+    leitor.readAsDataURL(arquivo);
+    this.value = "";
+  });
+
+})();
+</script>
+
+</body>
+</html>

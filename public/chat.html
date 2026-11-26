@@ -1,0 +1,938 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #00a884;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23009672' fill-opacity='0.4'%3E%3Cpath d='M50 50h20v20H50zM150 40h15v15h-15zM250 60h10v10h-10zM350 30h25v25H350zM450 50h12v12h-12zM80 150h18v18H80zM180 130h22v22h-22zM280 140h15v15h-15zM380 120h20v20h-20zM60 250h15v15H60zM160 230h25v25H160zM260 240h18v18h-18zM360 220h22v22h-22zM460 240h15v15h-15zM90 350h20v20H90zM190 330h15v15h-15zM290 340h25v25h-25zM390 320h18v18h-18zM40 450h22v22H40zM140 430h18v18h-18zM240 440h15v15h-15zM340 420h20v20h-20zM440 440h25v25h-25z'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #00bfa5, #008f72);
+
+      color: #111b21;
+      height: 100dvh;
+      display: flex;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    /* ESTRUTURA PRINCIPAL */
+
+    .aplicativo {
+      display: flex;
+      width: 100%;
+      max-width: 1600px;
+      height: 100%;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.2);
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 330px;
+      min-width: 270px;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-right: 1px solid #e9edef;
+    }
+
+    .sidebar-header {
+      height: 75px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f7f9fa;
+      border-bottom: 1px solid #e9edef;
+    }
+
+    .perfil-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    #meu-avatar-topo {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #00a884;
+      flex-shrink: 0;
+      background: #e9edef;
+    }
+
+    #usuario-logado {
+      font-size: 14px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #btn-sair {
+      border: none;
+      background: #fff0f2;
+      color: #e53950;
+      padding: 8px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    #btn-sair:hover {
+      background: #e53950;
+      color: white;
+    }
+
+    /* TÍTULOS */
+
+    .titulo-secao {
+      padding: 19px 18px 10px;
+      color: #8696a0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* GRUPO */
+
+    .grupo-ativo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #e9f8f3;
+      border: 1px solid #d4f0e6;
+      color: #008f72;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .icone-grupo {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #00a884;
+      color: white;
+      font-size: 19px;
+    }
+
+    /* PARTICIPANTES */
+
+    #lista-participantes {
+      flex: 1;
+      list-style: none;
+      overflow-y: auto;
+      padding: 4px 10px 15px;
+    }
+
+    .item-participante {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 10px;
+      border-bottom: 1px solid #f1f3f4;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .item-participante:hover {
+      background: #f5f8f7;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrapper img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #e9edef;
+    }
+
+    .bolinha-verde {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      right: 0;
+      bottom: 0;
+      border-radius: 50%;
+      background: #25d366;
+      border: 2px solid white;
+    }
+
+    .nome-participante {
+      flex: 1;
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge-nova-msg {
+      background: #00a884;
+      color: white;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+
+    /* ÁREA DO CHAT */
+
+    .chat-main {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #efeae2;
+    }
+
+    /* CABEÇALHO DO CHAT */
+
+    .chat-header {
+      height: 75px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 24px;
+      background: #f7f9fa;
+      border-bottom: 1px solid #e9edef;
+    }
+
+    .header-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #00a884;
+      color: white;
+      font-size: 19px;
+    }
+
+    .header-info strong {
+      display: block;
+      font-size: 14px;
+      color: #111b21;
+    }
+
+    .header-info span {
+      display: block;
+      font-size: 12px;
+      color: #8696a0;
+      margin-top: 4px;
+    }
+
+    /* MENSAGENS */
+
+    #mensagens {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      list-style: none;
+      padding: 25px 7%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-image:
+        linear-gradient(rgba(239,234,226,.91), rgba(239,234,226,.91));
+    }
+
+    #mensagens::-webkit-scrollbar,
+    #lista-participantes::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    #mensagens::-webkit-scrollbar-thumb,
+    #lista-participantes::-webkit-scrollbar-thumb {
+      background: #c8d0d3;
+      border-radius: 10px;
+    }
+
+    #mensagens li {
+      position: relative;
+      align-self: flex-start;
+      max-width: 65%;
+      min-width: 140px;
+      padding: 10px 13px;
+      background: white;
+      color: #111b21;
+      border-radius: 9px;
+      border-top-left-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.12);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    #mensagens li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0;
+      width: 8px;
+      height: 12px;
+      background: white;
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+
+    #mensagens li.minha-linha {
+      align-self: flex-end;
+      background: #d9fdd3;
+      border-top-left-radius: 9px;
+      border-top-right-radius: 2px;
+    }
+
+    #mensagens li.minha-linha::before {
+      left: auto;
+      right: -7px;
+      background: #d9fdd3;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    .msg-topo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar-chat {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e9edef;
+    }
+
+    .msg-nome {
+      font-size: 12px;
+      font-weight: 700;
+      color: #008f72;
+    }
+
+    .msg-imagem {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 7px;
+      margin-top: 5px;
+      object-fit: contain;
+    }
+
+    .msg-hora {
+      font-size: 10px;
+      color: #8696a0;
+      align-self: flex-end;
+    }
+
+    /* CAMPO DE ENVIO */
+
+    .form-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      background: #f7f9fa;
+      border-top: 1px solid #e9edef;
+      flex-shrink: 0;
+    }
+
+    .btn-anexo {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      color: #667781;
+      transition: .2s;
+    }
+
+    .btn-anexo:hover {
+      background: #e9edef;
+      color: #00a884;
+    }
+
+    #mensagem {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      padding: 0 17px;
+      background: white;
+      border: 1px solid #e3e8ea;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+      color: #111b21;
+      transition: .2s;
+    }
+
+    #mensagem:focus {
+      border-color: #00a884;
+    }
+
+    #mensagem::placeholder {
+      color: #aebac1;
+    }
+
+    .form-area button {
+      height: 44px;
+      padding: 0 23px;
+      border: none;
+      border-radius: 9px;
+      background: #00a884;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .form-area button:hover {
+      background: #008f72;
+    }
+
+    /* CELULAR */
+
+    @media (max-width: 650px) {
+      body {
+        padding: 0;
+      }
+
+      .aplicativo {
+        border-radius: 0;
+      }
+
+      .sidebar {
+        width: 95px;
+        min-width: 95px;
+      }
+
+      .sidebar-header {
+        height: 105px;
+        padding: 8px 3px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .perfil-box {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      #meu-avatar-topo {
+        width: 35px;
+        height: 35px;
+      }
+
+      #usuario-logado {
+        max-width: 85px;
+        font-size: 10px;
+      }
+
+      #btn-sair {
+        padding: 4px 10px;
+        font-size: 10px;
+      }
+
+      .titulo-secao {
+        padding: 12px 4px 7px;
+        font-size: 9px;
+        text-align: center;
+      }
+
+      .grupo-ativo {
+        flex-direction: column;
+        margin: 0 4px;
+        padding: 8px 2px;
+        gap: 5px;
+        font-size: 10px;
+        text-align: center;
+      }
+
+      .icone-grupo {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+      }
+
+      .item-participante {
+        flex-direction: column;
+        padding: 9px 2px;
+        gap: 5px;
+      }
+
+      .nome-participante {
+        font-size: 10px;
+        text-align: center;
+      }
+
+      .badge-nova-msg {
+        font-size: 8px;
+      }
+
+      .chat-header {
+        height: 65px;
+        padding: 10px;
+      }
+
+      .header-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+
+      .header-info strong {
+        font-size: 12px;
+      }
+
+      .header-info span {
+        font-size: 10px;
+      }
+
+      #mensagens {
+        padding: 15px 10px;
+      }
+
+      #mensagens li {
+        max-width: 90%;
+        min-width: 100px;
+        font-size: 13px;
+      }
+
+      .form-area {
+        padding: 9px;
+        gap: 5px;
+      }
+
+      .btn-anexo {
+        width: 34px;
+        height: 40px;
+        font-size: 17px;
+      }
+
+      #mensagem {
+        height: 42px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+
+      .form-area button {
+        height: 42px;
+        padding: 0 11px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="aplicativo">
+
+    <aside class="sidebar">
+
+      <div class="sidebar-header">
+        <div class="perfil-box">
+          <img id="meu-avatar-topo" src="" alt="Avatar" />
+          <span id="usuario-logado">WhatsApp</span>
+        </div>
+
+        <button id="btn-sair" title="Voltar para o login">Sair</button>
+      </div>
+
+      <div class="titulo-secao">Conversas</div>
+
+      <div class="grupo-ativo">
+        <div class="icone-grupo">👥</div>
+        <span>Grupo Geral</span>
+      </div>
+
+      <div class="titulo-secao" id="contador-online">
+        Privado (0)
+      </div>
+
+      <ul id="lista-participantes"></ul>
+
+    </aside>
+
+    <section class="chat-main">
+
+      <header class="chat-header">
+        <div class="header-icon">👥</div>
+
+        <div class="header-info">
+          <strong>Grupo Geral</strong>
+          <span>Conversa em grupo</span>
+        </div>
+      </header>
+
+      <ul id="mensagens"></ul>
+
+      <form id="form" class="form-area">
+
+        <label for="input-imagem" class="btn-anexo" title="Enviar imagem">
+          📎
+        </label>
+
+        <input
+          type="file"
+          id="input-imagem"
+          accept="image/*"
+          hidden
+        />
+
+        <input
+          type="text"
+          id="mensagem"
+          placeholder="Digite sua mensagem..."
+          autocomplete="off"
+        />
+
+        <button type="submit">Enviar</button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script>
+    const meuId = sessionStorage.getItem("userIdTeams");
+    const meuNome = sessionStorage.getItem("usuarioTeams");
+    const meuAvatar = sessionStorage.getItem("avatarTeams");
+
+    if (!meuId || !meuNome) {
+      window.location.href = "index.html";
+    } else {
+
+      const socket = io();
+
+      const mensagemInput = document.getElementById("mensagem");
+      const mensagens = document.getElementById("mensagens");
+      const listaParticipantes = document.getElementById("lista-participantes");
+      const notificacoesPendentes = {};
+
+      const CHAVE_HIST_GRUPO = "whats_historico_grupo";
+
+      document.getElementById("usuario-logado").textContent = meuNome;
+      document.getElementById("meu-avatar-topo").src = meuAvatar || "";
+
+      document.getElementById("btn-sair").addEventListener("click", () => {
+        sessionStorage.clear();
+        window.location.href = "index.html";
+      });
+
+      function adicionarBalao(dados, salvar = true) {
+        const lista = document.createElement("li");
+
+        const ehMinha = String(dados.deId) === String(meuId);
+
+        if (ehMinha) {
+          lista.classList.add("minha-linha");
+        }
+
+        const topo = document.createElement("div");
+        topo.className = "msg-topo";
+
+        const avatar = document.createElement("img");
+        avatar.src = dados.avatar || "";
+        avatar.className = "avatar-chat";
+        avatar.alt = "Avatar";
+
+        const nome = document.createElement("span");
+        nome.className = "msg-nome";
+        nome.textContent = ehMinha ? "Você" : (dados.nome || "Usuário");
+
+        topo.appendChild(avatar);
+        topo.appendChild(nome);
+
+        lista.appendChild(topo);
+
+        if (dados.imagem) {
+          const imagem = document.createElement("img");
+          imagem.src = dados.imagem;
+          imagem.className = "msg-imagem";
+          imagem.alt = "Imagem enviada";
+
+          lista.appendChild(imagem);
+        }
+
+        if (dados.texto) {
+          const texto = document.createElement("div");
+          texto.textContent = dados.texto;
+          lista.appendChild(texto);
+        }
+
+        const hora = document.createElement("span");
+        hora.className = "msg-hora";
+        hora.textContent = dados.hora || "";
+
+        lista.appendChild(hora);
+
+        mensagens.appendChild(lista);
+        mensagens.scrollTop = mensagens.scrollHeight;
+
+        if (salvar) {
+          const historico = JSON.parse(
+            sessionStorage.getItem(CHAVE_HIST_GRUPO) || "[]"
+          );
+
+          historico.push(dados);
+
+          sessionStorage.setItem(
+            CHAVE_HIST_GRUPO,
+            JSON.stringify(historico.slice(-100))
+          );
+        }
+      }
+
+      const historicoSalvo = JSON.parse(
+        sessionStorage.getItem(CHAVE_HIST_GRUPO) || "[]"
+      );
+
+      historicoSalvo.forEach((msg) => {
+        adicionarBalao(msg, false);
+      });
+
+      socket.on("connect", () => {
+        socket.emit("entrar", {
+          userId: meuId,
+          nome: meuNome,
+          avatar: meuAvatar || "",
+          modo: "grupo"
+        });
+      });
+
+      socket.on("connect_error", (erro) => {
+        console.error("Erro de conexão:", erro.message);
+      });
+
+      socket.on("lista usuarios", (usuarios) => {
+        const colegas = usuarios.filter(
+          (u) => String(u.userId) !== String(meuId)
+        );
+
+        document.getElementById("contador-online").textContent =
+          `Privado (${colegas.length})`;
+
+        listaParticipantes.innerHTML = "";
+
+        colegas.forEach((user) => {
+          const li = document.createElement("li");
+
+          li.className = "item-participante";
+          li.id = `contato-${user.userId}`;
+
+          li.addEventListener("click", () => {
+            window.location.href =
+              `privado.html?paraId=${encodeURIComponent(user.userId)}` +
+              `&paraNome=${encodeURIComponent(user.nome)}` +
+              `&paraAvatar=${encodeURIComponent(user.avatar || "")}`;
+          });
+
+          const wrapper = document.createElement("div");
+          wrapper.className = "avatar-wrapper";
+
+          const imagem = document.createElement("img");
+          imagem.src = user.avatar || "";
+          imagem.alt = "Foto de " + user.nome;
+
+          const bolinha = document.createElement("span");
+          bolinha.className = "bolinha-verde";
+
+          wrapper.appendChild(imagem);
+          wrapper.appendChild(bolinha);
+
+          const nome = document.createElement("span");
+          nome.className = "nome-participante";
+          nome.textContent = user.nome;
+
+          li.appendChild(wrapper);
+          li.appendChild(nome);
+
+          if (notificacoesPendentes[user.userId]) {
+            const selo = document.createElement("span");
+            selo.className = "badge-nova-msg";
+            selo.textContent = "Nova";
+            li.appendChild(selo);
+          }
+
+          listaParticipantes.appendChild(li);
+        });
+      });
+
+      socket.on("notificacao privada", (info) => {
+        if (!info || !info.deId) return;
+
+        notificacoesPendentes[info.deId] = true;
+
+        const itemContato = document.getElementById(
+          `contato-${info.deId}`
+        );
+
+        if (itemContato && !itemContato.querySelector(".badge-nova-msg")) {
+          const selo = document.createElement("span");
+          selo.className = "badge-nova-msg";
+          selo.textContent = "Nova";
+
+          itemContato.appendChild(selo);
+        }
+      });
+
+      socket.on("historico grupo", (msgs) => {
+        if (!Array.isArray(msgs)) return;
+
+        mensagens.innerHTML = "";
+
+        sessionStorage.setItem(
+          CHAVE_HIST_GRUPO,
+          JSON.stringify(msgs.slice(-100))
+        );
+
+        msgs.forEach((msg) => {
+          adicionarBalao(msg, false);
+        });
+      });
+
+      socket.on("mensagem grupo", (dados) => {
+        if (!dados) return;
+
+        adicionarBalao(dados, true);
+      });
+
+      document.getElementById("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const texto = mensagemInput.value.trim();
+
+        if (!texto) return;
+
+        if (!socket.connected) {
+          alert("Você não está conectado ao servidor.");
+          return;
+        }
+
+        const hora = new Date().toLocaleTimeString("pt-BR", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        socket.emit("mensagem grupo", {
+          deId: meuId,
+          nome: meuNome,
+          avatar: meuAvatar || "",
+          texto: texto,
+          imagem: null,
+          hora: hora
+        });
+
+        mensagemInput.value = "";
+        mensagemInput.focus();
+      });
+
+      document.getElementById("input-imagem").addEventListener("change", function () {
+        const arquivo = this.files[0];
+
+        if (!arquivo) return;
+
+        if (!arquivo.type.startsWith("image/")) {
+          alert("Selecione um arquivo de imagem.");
+          this.value = "";
+          return;
+        }
+
+        if (arquivo.size > 5 * 1024 * 1024) {
+          alert("A imagem deve ter no máximo 5 MB.");
+          this.value = "";
+          return;
+        }
+
+        if (!socket.connected) {
+          alert("Você não está conectado ao servidor.");
+          this.value = "";
+          return;
+        }
+
+        const leitor = new FileReader();
+
+        leitor.onload = (e) => {
+          const hora = new Date().toLocaleTimeString("pt-BR", {
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+
+          socket.emit("mensagem grupo", {
+            deId: meuId,
+            nome: meuNome,
+            avatar: meuAvatar || "",
+            texto: "",
+            imagem: e.target.result,
+            hora: hora
+          });
+        };
+
+        leitor.onerror = () => {
+          alert("Não foi possível carregar a imagem.");
+        };
+
+        leitor.readAsDataURL(arquivo);
+
+        this.value = "";
+      });
+
+    }
+  </script>
+
+</body>
+</html>

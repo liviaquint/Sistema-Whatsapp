@@ -1,0 +1,418 @@
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - WhatsApp</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+
+        background-color: #00a884;
+        background-image:
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23009672' fill-opacity='0.4'%3E%3Cpath d='M50 50h20v20H50zM150 40h15v15h-15zM250 60h10v10h-10zM350 30h25v25H350zM450 50h12v12h-12zM80 150h18v18H80zM180 130h22v22h-22zM280 140h15v15h-15zM380 120h20v20h-20zM60 250h15v15H60zM160 230h25v25H160zM260 240h18v18h-18zM360 220h22v22h-22zM460 240h15v15h-15zM90 350h20v20H90zM190 330h15v15h-15zM290 340h25v25h-25zM390 320h18v18h-18zM40 450h22v22H40zM140 430h18v18h-18zM240 440h15v15h-15zM340 420h20v20h-20zM440 440h25v25h-25z'/%3E%3C/g%3E%3C/svg%3E"),
+          linear-gradient(135deg, #00bfa5, #008f72);
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 850px;
+        min-height: 470px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+        animation: aparecer 0.5s ease;
+      }
+
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* LADO ESQUERDO */
+
+      .login-info {
+        background: #f5faf8;
+        padding: 45px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .logo {
+        width: 76px;
+        height: 76px;
+        background: #00a884;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 37px;
+        font-weight: 600;
+        margin-bottom: 25px;
+      }
+
+      .login-info h1 {
+        font-size: 29px;
+        color: #111b21;
+        margin-bottom: 12px;
+      }
+
+      .login-info p {
+        color: #667781;
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 270px;
+      }
+
+      .info-line {
+        width: 45px;
+        height: 4px;
+        background: #00a884;
+        border-radius: 10px;
+        margin-top: 25px;
+      }
+
+      /* LADO DIREITO */
+
+      .login-form-area {
+        padding: 45px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .login-form-area h2 {
+        font-size: 23px;
+        color: #111b21;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        color: #8696a0;
+        font-size: 13px;
+        margin-bottom: 30px;
+      }
+
+      .avatar-area {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        margin-bottom: 28px;
+      }
+
+      .avatar-area label {
+        cursor: pointer;
+      }
+
+      #preview-avatar {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #00a884;
+        background: #f0f2f5;
+        transition: 0.2s;
+      }
+
+      #preview-avatar:hover {
+        transform: scale(1.05);
+      }
+
+      .avatar-text strong {
+        display: block;
+        font-size: 14px;
+        color: #111b21;
+        margin-bottom: 5px;
+      }
+
+      .avatar-text span {
+        font-size: 12px;
+        color: #8696a0;
+      }
+
+      .avatar-text label {
+        display: inline-block;
+        color: #00a884;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 8px;
+        cursor: pointer;
+      }
+
+      #input-avatar {
+        display: none;
+      }
+
+      .campo {
+        margin-bottom: 20px;
+      }
+
+      .campo label {
+        display: block;
+        color: #3b4a54;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+      }
+
+      #input-nome {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #dce2e5;
+        border-radius: 9px;
+        padding: 0 14px;
+        font-size: 14px;
+        outline: none;
+        color: #111b21;
+        transition: 0.2s;
+      }
+
+      #input-nome:focus {
+        border-color: #00a884;
+        box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.10);
+      }
+
+      #input-nome::placeholder {
+        color: #aebac1;
+      }
+
+      #form-login button {
+        width: 100%;
+        height: 48px;
+        border: none;
+        border-radius: 9px;
+        background: #00a884;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      #form-login button:hover {
+        background: #008f72;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(0, 168, 132, 0.2);
+      }
+
+      .footer-text {
+        margin-top: 25px;
+        text-align: center;
+        color: #aebac1;
+        font-size: 11px;
+      }
+
+      @media (max-width: 650px) {
+        .login-container {
+          max-width: 400px;
+          grid-template-columns: 1fr;
+        }
+
+        .login-info {
+          padding: 30px 20px;
+        }
+
+        .logo {
+          width: 60px;
+          height: 60px;
+          font-size: 29px;
+          margin-bottom: 15px;
+        }
+
+        .login-info h1 {
+          font-size: 24px;
+        }
+
+        .login-info p {
+          font-size: 13px;
+        }
+
+        .info-line {
+          margin-top: 15px;
+        }
+
+        .login-form-area {
+          padding: 35px 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <main class="login-container">
+
+      <section class="login-info">
+
+        <h1>WhatsApp</h1>
+
+        <p>
+          O principal objetivo do WhatsApp é permitir a comunicação instantânea, gratuita e segura entre pessoas e empresas por meio da internet, conectando usuários de forma simples no dia a dia.
+        </p>
+
+        <div class="info-line"></div>
+      </section>
+
+      <section class="login-form-area">
+
+        <h2>Bem-vindo!</h2>
+        <p class="subtitle">Configure seu perfil para continuar.</p>
+
+        <div class="avatar-area">
+
+          <label for="input-avatar">
+            <img
+              id="preview-avatar"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238696a0'%3E%3Cpath d='M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z'/%3E%3C/svg%3E"
+              alt="Foto de perfil"
+            />
+          </label>
+
+          <div class="avatar-text">
+            <strong>Foto de perfil</strong>
+            <span>Adicione uma imagem sua</span>
+            <br>
+            <label for="input-avatar">Escolher imagem</label>
+          </div>
+
+          <input
+            type="file"
+            id="input-avatar"
+            accept="image/*"
+          />
+
+        </div>
+
+        <form id="form-login">
+
+          <div class="campo">
+            <label for="input-nome">Nome de usuário</label>
+
+            <input
+              id="input-nome"
+              type="text"
+              placeholder="Digite seu nome"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="submit">
+            Entrar no WhatsApp
+          </button>
+
+        </form>
+
+        <p class="footer-text">
+          Sua experiência de conversa começa aqui.
+        </p>
+
+      </section>
+
+    </main>
+
+    <script>
+      const inputAvatar = document.getElementById("input-avatar");
+      const previewAvatar = document.getElementById("preview-avatar");
+      const formLogin = document.getElementById("form-login");
+      const inputNome = document.getElementById("input-nome");
+
+      let fotoBase64 = previewAvatar.src;
+
+      inputAvatar.addEventListener("change", function () {
+        const arquivo = this.files[0];
+
+        if (!arquivo) return;
+
+        if (!arquivo.type.startsWith("image/")) {
+          alert("Selecione um arquivo de imagem válido.");
+          return;
+        }
+
+        const leitor = new FileReader();
+
+        leitor.onload = function (e) {
+          const img = new Image();
+
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+
+            canvas.width = 100;
+            canvas.height = 100;
+
+            const ctx = canvas.getContext("2d");
+
+            const tamanho = Math.min(img.width, img.height);
+            const x = (img.width - tamanho) / 2;
+            const y = (img.height - tamanho) / 2;
+
+            ctx.drawImage(
+              img,
+              x,
+              y,
+              tamanho,
+              tamanho,
+              0,
+              0,
+              100,
+              100
+            );
+
+            fotoBase64 = canvas.toDataURL("image/jpeg", 0.8);
+            previewAvatar.src = fotoBase64;
+          };
+
+          img.src = e.target.result;
+        };
+
+        leitor.readAsDataURL(arquivo);
+      });
+
+      formLogin.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nome = inputNome.value.trim();
+
+        if (!nome) {
+          alert("Digite seu nome para continuar!");
+          return;
+        }
+
+        const userId = `user_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+
+        sessionStorage.setItem("userIdTeams", userId);
+        sessionStorage.setItem("usuarioTeams", nome);
+        sessionStorage.setItem("avatarTeams", fotoBase64);
+
+        window.location.href = "chat.html";
+      });
+    </script>
+
+  </body>
+</html>
